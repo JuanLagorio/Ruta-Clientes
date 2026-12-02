@@ -59,3 +59,13 @@ test('la hoja escapa lo que escribe la oficina', () => {
   const renglones = armarHoja({ clientes: { a: { nombre: '<b>x</b>', orden: 1 } }, pedidos: {}, rutaId: 'r' });
   assert.doesNotMatch(hojaHTML({ ruta: { nombre: 'R' }, fecha: '2026-12-01', renglones }), /<b>x<\/b>/);
 });
+
+test('hoja impresa: el teléfono no sale, la dirección y la localidad sí', () => {
+  const renglones = armarHoja({
+    clientes: { a: { nombre: 'Bar Uno', direccion: 'Calle 1', zona: 'El Pinar', tel: '099000005', orden: 1 } },
+    pedidos: {}, rutaId: 'r'
+  });
+  const html = hojaHTML({ ruta: { nombre: 'R' }, fecha: '2026-12-01', renglones });
+  assert.match(html, /Calle 1 · El Pinar/);
+  assert.doesNotMatch(html, /099000005|Tel\./);
+});

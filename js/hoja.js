@@ -43,7 +43,7 @@ export function hojaHTML({ ruta, fecha, renglones }) {
         (c.nota ? '<span class="h-nota"> · ' + esc(c.nota) + '</span>' : '') +
         x.pedidos.map((p) => '<span class="h-pedido">PEDIDO: ' + esc(p.detalle || '') + '</span>').join('') +
       '</td>' +
-      '<td class="h-dir">' + esc(direccion(c)) + (c.tel ? '<span class="h-tel">' + (direccion(c) ? ' · ' : '') + 'Tel. ' + esc(c.tel) + '</span>' : '') + '</td>' +
+      '<td class="h-dir">' + esc(direccion(c)) + '</td>' +
       '<td class="h-coment"></td>' +
     '</tr>';
   }).join('');
