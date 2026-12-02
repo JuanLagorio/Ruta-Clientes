@@ -1,0 +1,10 @@
+{
+  "name": "ruta-clientes",
+  "private": true,
+  "description": "Doña Sol – recorrido de clientes de cada reparto: tachar visitados, comentarios, pedidos y Waze",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "start": "npx --yes http-server -p 8766 -c-1 ."
+  }
+}

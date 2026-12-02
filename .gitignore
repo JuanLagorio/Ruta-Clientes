@@ -1,0 +1,12 @@
+# Las planillas reales tienen datos de clientes: no van al repo (se importan desde la app)
+*.xlsx
+*.xls
+*.csv
+planillas/
+# Clientes armados de las planillas para la carga inicial (solo en esta PC)
+datos/
+
+node_modules/
+.gstack/
+.DS_Store
+Thumbs.db

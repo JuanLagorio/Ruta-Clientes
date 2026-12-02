@@ -1,0 +1,16 @@
+{
+  "name": "Doña Sol · Ruta de clientes",
+  "short_name": "Ruta",
+  "description": "Clientes de cada reparto, pedidos y la hoja impresa para el repartidor.",
+  "lang": "es-UY",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFBF4",
+  "theme_color": "#D71920",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
