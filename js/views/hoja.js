@@ -48,7 +48,8 @@ export async function render({ app, main, params }) {
   function ajustar() {
     const k = ajustarHoja(main.querySelector('#hj-papel .hoja'));
     main.querySelector('#hj-sub').textContent = texto + ' · ' +
-      (k < 1 ? 'entra en una hoja oficio con la letra al ' + Math.round(k * 100) + ' %' : 'entra en una hoja oficio');
+      'entra en una hoja oficio' + (Math.round(k * 100) !== 100 ? ' con la letra al ' + Math.round(k * 100) + ' %' : '') +
+      ' (al imprimir, elegí papel Oficio)';
   }
 
   function pintar() {
