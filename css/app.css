@@ -517,9 +517,6 @@ details.bloque[open] > summary { margin-bottom: 10px; }
 .hoja-cab p { margin: .6mm 0 0; font-size: 9.5pt; }
 .hoja-datos { display: flex; flex-direction: column; align-items: flex-end; gap: 2mm; font-size: 9pt; white-space: nowrap; }
 .hoja-datos i { display: inline-block; width: 45mm; border-bottom: .8pt solid #111; height: 1em; vertical-align: -2px; }
-.hoja-pedidos { border: 1pt solid #111; border-radius: 1.5mm; padding: 1.2mm 2.5mm; margin-bottom: 2mm; }
-.hoja-pedidos h2 { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 .6mm; color: #111; }
-.hoja-pedidos ul { margin: 0; padding-left: 4mm; font-size: 8.5pt; }
 .hoja-nuevo { display: inline-block; font-size: 6.5pt; font-weight: 800; text-transform: uppercase; border: .7pt solid #111; border-radius: .8mm; padding: 0 .8mm; vertical-align: 1px; line-height: 1.3; }
 .hoja-tabla { width: 100%; border-collapse: collapse; table-layout: fixed; line-height: 1.08; }
 .hoja-tabla th, .hoja-tabla td { border: .6pt solid #777; padding: .1mm 1.2mm; text-align: left; vertical-align: middle; overflow-wrap: anywhere; }

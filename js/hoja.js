@@ -1,6 +1,7 @@
 // ── La hoja impresa de un reparto ──────────────────────────────────────────
 // Lo que se lleva el repartidor: casilla para tachar, cliente, dirección, las
-// notas y el pedido ya escrito, y una columna en blanco para comentarios.
+// notas y el pedido ya escrito en su renglón (no hay recuadro aparte arriba),
+// y una columna en blanco para comentarios.
 // Sin razón social ni RUT. Va en una hoja oficio: renglones de una línea, como
 // las planillas de Excel (el ajuste para que entre está en js/impresion.js).
 
@@ -13,7 +14,6 @@ function direccion(c) {
 
 export function hojaHTML({ ruta, fecha, renglones }) {
   const r = resumen(renglones);
-  const conPedido = renglones.filter((x) => x.pedidos.length);
 
   const cabecera =
     '<header class="hoja-cab">' +
@@ -24,14 +24,6 @@ export function hojaHTML({ ruta, fecha, renglones }) {
         '<span>' + plural(r.total, 'cliente', 'clientes') + (r.conPedido ? ' · ' + plural(r.conPedido, 'pedido', 'pedidos') : '') + '</span>' +
       '</div>' +
     '</header>';
-
-  const pedidos = conPedido.length
-    ? '<section class="hoja-pedidos"><h2>Pedidos del día</h2><ul>' +
-      conPedido.map((x) => '<li><b>' + x.n + '. ' + esc(x.cliente.nombre) + '</b>' +
-        (x.tipo === 'pedido' ? ' <span class="hoja-nuevo">nuevo</span>' : '') + ': ' +
-        x.pedidos.map((p) => esc(p.detalle || '')).join(' · ') + '</li>').join('') +
-      '</ul></section>'
-    : '';
 
   const filas = renglones.map((x) => {
     const c = x.cliente;
@@ -48,7 +40,7 @@ export function hojaHTML({ ruta, fecha, renglones }) {
     '</tr>';
   }).join('');
 
-  return '<article class="hoja">' + cabecera + pedidos +
+  return '<article class="hoja">' + cabecera +
     (renglones.length
       ? '<table class="hoja-tabla"><thead><tr><th class="h-check" aria-label="Visitado">✓</th><th class="h-n">#</th><th class="h-cliente">Cliente</th><th class="h-dir">Dirección</th><th class="h-coment">Comentario</th></tr></thead>' +
         '<tbody>' + filas + '</tbody></table>'

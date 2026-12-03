@@ -50,7 +50,8 @@ test('la hoja impresa: casilla, número, nota, pedido, columna de comentario; si
   assert.equal((html.match(/<td class="h-coment">/g) || []).length, 3);
   assert.match(html, /Abre a las 9/);
   assert.match(html, /PEDIDO: 2 lavandinas/);
-  assert.match(html, /Pedidos del día/);
+  assert.doesNotMatch(html, /Pedidos del día/);
+  assert.equal((html.match(/PEDIDO:/g) || []).length, 1);
   assert.match(html, /Martes 1 de diciembre/);
   assert.doesNotMatch(html, /RUT|Raz[oó]n/i);
 });
