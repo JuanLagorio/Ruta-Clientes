@@ -49,7 +49,8 @@ export async function render({ app, main, params }) {
     const k = ajustarHoja(main.querySelector('#hj-papel .hoja'));
     main.querySelector('#hj-sub').textContent = texto + ' · ' +
       'entra en una hoja oficio' + (Math.round(k * 100) !== 100 ? ' con la letra al ' + Math.round(k * 100) + ' %' : '') +
-      ' (al imprimir, elegí papel Oficio)';
+      // En Windows "Oficio" es el Legal (216 × 356); el oficio de acá es "8 5x13in".
+      ' (al imprimir, elegí el papel «8 5x13in», no «Oficio», que en Windows es más largo)';
   }
 
   function pintar() {

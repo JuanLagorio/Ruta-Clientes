@@ -1,7 +1,7 @@
 // Service worker: la app abre aunque se corte internet en la oficina.
 // Archivos de la app: primero la red (siempre la última versión); sin red, la
 // copia guardada. Los datos los maneja Firebase por su cuenta.
-const VERSION = 'ruta-v8';
+const VERSION = 'ruta-v9';
 const APP = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/ui.js', 'js/util.js', 'js/store.js', 'js/firebase-config.js', 'js/recorrido.js',
